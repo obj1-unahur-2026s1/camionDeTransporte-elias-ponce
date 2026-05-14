@@ -1,0 +1,11 @@
+import camion2.*
+
+describe "Test paquete, bateria, contenedor, embalaje" {
+
+  test "El contenedor pesa 960 si le metemos embalaje, bumbleblee y residuos de 30k" {
+    residuos.peso(30)
+    embalaje.cambiarLoQueEnvuelve(residuos)
+    contenedor.meterElementos([embalaje, residuos, bumblebee])
+    assert.equals(30+30+800+100, contenedor.peso())
+  }
+}

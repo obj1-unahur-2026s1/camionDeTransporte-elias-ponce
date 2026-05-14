@@ -1,0 +1,37 @@
+import cosas2.*
+import camion2.*
+
+describe "Test camion" {
+
+  method initialize(){
+    bumblebee.cammbiarForma(robot)
+    arena.peso(150)
+    bateria.cargarYDescargarMisiles()
+    paqueteDeLadrillos.cambiarCantidad(80)
+    embalaje.cambiarLoQueEnvuelve(paqueteDeLadrillos)
+    camion.cargarCosa(bumblebee)
+    camion.cargarCosa(arena)
+    camion.cargarCosa(bateria)
+    camion.cargarCosa(embalaje)
+  }
+
+  test "test peso" {
+    // Bumblebee = 800
+    // Arena = 150
+    // Bateria = 300
+    // Embalaje = 160
+    assert.equals(1000 + 800 + 140 + 300 + 160, camion.peso())
+  }
+
+  test "test pesos son pares" {
+    assert.that(camion.todosLosPesosSonPares())
+  }
+
+  test "la cantidad total de bultos cargados en el camion" {
+    //bumblebee ocuopa 2
+    //arena ocuopa 1
+    //bateria ocuopa 2
+    // embalaje ocuopa 2
+    assert.equals(7, camion.cantidadTotalDeBultos()) 
+  }
+}
